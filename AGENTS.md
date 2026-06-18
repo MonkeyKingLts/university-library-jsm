@@ -73,3 +73,7 @@ Demo login (seeded, APPROVED): `student@uni.edu` / `password123`.
 - Sign-up, file uploads (university ID, admin book covers), onboarding emails,
   and book preview videos use ImageKit / QStash / Resend and need real cloud
   credentials. Sign-in + browsing + borrowing work fully offline.
+- `npm run build` and `npm run dev` share the `.next` directory; running a
+  production build while the dev server is up corrupts its manifests (500s with
+  `ENOENT ... app-build-manifest.json`). Stop dev first, or `rm -rf .next` and
+  restart dev afterward.
