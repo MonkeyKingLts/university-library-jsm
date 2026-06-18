@@ -7,36 +7,51 @@ import { ReactNode } from "react";
 import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth";
 
-const ibmPlexSans = localFont({
+const harmonyOSSans = localFont({
   src: [
-    { path: "/fonts/IBMPlexSans-Regular.ttf", weight: "400", style: "normal" },
-    { path: "/fonts/IBMPlexSans-Medium.ttf", weight: "500", style: "normal" },
-    { path: "/fonts/IBMPlexSans-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "/fonts/IBMPlexSans-Bold.ttf", weight: "700", style: "normal" },
+    {
+      path: "../public/fonts/HarmonyOS_SansSC_Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/HarmonyOS_SansSC_Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/HarmonyOS_SansSC_Semibold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/HarmonyOS_SansSC_Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/HarmonyOS_SansSC_Black.ttf",
+      weight: "900",
+      style: "normal",
+    },
   ],
-});
-
-const bebasNeue = localFont({
-  src: [
-    { path: "/fonts/BebasNeue-Regular.ttf", weight: "400", style: "normal" },
-  ],
-  variable: "--bebas-neue",
+  variable: "--font-harmony-os",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "BookWise",
-  description:
-    "BookWise is a book borrowing university library management solution.",
+  description: "BookWise 是一个大学图书馆图书借阅管理系统。",
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const session = await auth();
 
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <SessionProvider session={session}>
         <body
-          className={`${ibmPlexSans.className} ${bebasNeue.variable} antialiased`}
+          className={`${harmonyOSSans.className} ${harmonyOSSans.variable} font-harmony-os antialiased`}
         >
           {children}
 
