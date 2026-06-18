@@ -70,9 +70,36 @@ Demo login (seeded, APPROVED): `student@uni.edu` / `password123`.
 - `npm run lint` fails: `eslint-plugin-tailwindcss@3` calls
   `tailwindcss/resolveConfig`, which Tailwind v4 no longer exports. This is a
   pre-existing repo dependency mismatch, unrelated to the environment.
-- Sign-up, file uploads (university ID, admin book covers), onboarding emails,
-  and book preview videos use ImageKit / QStash / Resend and need real cloud
-  credentials. Sign-in + browsing + borrowing work fully offline.
+- Sign-in + browsing + borrowing work fully offline. Sign-up, file uploads
+  (university ID, admin book covers), onboarding emails, and book preview videos
+  use ImageKit / QStash / Resend and need real cloud credentials.
+
+### Optional: enable real ImageKit covers
+If real ImageKit credentials are present in `.env.local`
+(`NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT`, `NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY`,
+`IMAGEKIT_PRIVATE_KEY`), upload real book covers and point the DB at them:
+```bash
+set -a; . ./.env.local; set +a
+NODE_PATH=/workspace/node_modules:/home/ubuntu/.dev-tools/node_modules \
+  node scripts/dev/upload-covers.mjs
+```
+`NEXT_PUBLIC_*` values are inlined into the client bundle at build time, so after
+changing them you must restart the dev server AND hard-refresh the browser
+(Ctrl+Shift+R) — a normal reload serves the cached old bundle and looks broken.
+
+### QStash / Resend limitations (local)
+Even with real QStash/Resend credentials, the onboarding workflow can't run
+end-to-end locally: `signUp` triggers QStash with a callback URL of
+`http://localhost:3000/api/workflows/onboarding`, and QStash (cloud) cannot reach
+localhost. Also `lib/workflow.ts` hardcodes the email `from` as
+`contact@adrianjsmastery.com`, a domain your Resend account won't own, so sends
+are rejected. Configuring the creds does let `signUp`'s `workflowClient.trigger`
+succeed (so the sign-up flow itself completes); full onboarding emails require a
+public tunnel (e.g. ngrok) and editing the hardcoded `from` address.
+
+Note: `app/api/auth/imagekit` is fetched by `FileUpload`, but the actual route is
+`app/api/imagekit` — uploads (e.g. university-ID during sign-up) may not get a
+signature locally because of this path mismatch in the app code.
 - `npm run build` and `npm run dev` share the `.next` directory; running a
   production build while the dev server is up corrupts its manifests (500s with
   `ENOENT ... app-build-manifest.json`). Stop dev first, or `rm -rf .next` and
