@@ -10,8 +10,13 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        "ibm-plex-sans": ["IBM Plex Sans", "sans-serif"],
-        "bebas-neue": ["var(--bebas-neue)"],
+        "harmony-os": [
+          "var(--font-harmony-os)",
+          "HarmonyOS Sans SC",
+          "PingFang SC",
+          "Microsoft YaHei",
+          "sans-serif",
+        ],
       },
       colors: {
         background: "hsl(var(--background))",
@@ -111,5 +116,4 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
 } satisfies Config;

@@ -70,7 +70,7 @@ const BorrowBook = ({
       disabled={borrowing}
     >
       <Image src="/icons/book.svg" alt="book" width={20} height={20} />
-      <p className="font-bebas-neue text-xl text-dark-100">
+      <p className="font-harmony-os text-xl font-bold text-dark-100">
         {borrowing ? "Borrowing ..." : "Borrow Book"}
       </p>
     </Button>
